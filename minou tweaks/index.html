@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MINOU TWEAKS - Performance OS</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+</head>
+<body>
+
+  <!-- TOP NAVBAR -->
+  <header class="navbar">
+    <div class="nav-container">
+      <div class="brand">
+        <div class="logo-icon">
+          <i class="fa-solid fa-sliders"></i>
+        </div>
+        <div class="brand-title">
+          <h2>MINOU TWEAKS</h2>
+          <span>PERFORMANCE OS</span>
+        </div>
+      </div>
+
+      <nav class="nav-links">
+        <button class="nav-item active" onclick="switchTab('tweaks', this)">
+          <i class="fa-solid fa-microchip"></i> Tweaks
+        </button>
+        <button class="nav-item" onclick="switchTab('macros', this)">
+          <i class="fa-solid fa-crosshairs"></i> Macros
+        </button>
+        <button class="nav-item" onclick="switchTab('account', this)">
+          <i class="fa-solid fa-shield-halved"></i> ID Sync
+        </button>
+        <button class="nav-item" onclick="switchTab('payments', this)">
+          <i class="fa-solid fa-credit-card"></i> Gateways
+        </button>
+        <button class="nav-item" onclick="switchTab('freetweaks', this)">
+          <i class="fa-solid fa-box-open"></i> Free Tweaks
+        </button>
+      </nav>
+
+      <div class="user-status" id="userPill">
+        <i class="fa-brands fa-discord"></i> Guest User
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN CONTAINER -->
+  <main class="container">
+
+    <!-- BANNER & PROMO SECTION -->
+    <div class="dashboard-banner">
+      <div class="banner-info">
+        <span class="status-badge"><i class="fa-solid fa-circle"></i> ENGINE ONLINE</span>
+        <h1 id="bannerTitle">Welcome to MINOU TWEAKS</h1>
+        <p id="bannerSub">Redeem promo codes below to unlock exclusive discounts across all products.</p>
+      </div>
+
+      <div class="promo-box">
+        <div class="promo-input-group">
+          <input type="text" id="globalPromoInput" placeholder="Enter Promo Code..." />
+          <button class="btn-pill" onclick="applyGlobalPromo()">Redeem</button>
+        </div>
+        <div id="promoStatus" class="promo-status-msg"></div>
+      </div>
+    </div>
+
+    <!-- TWEAKS TAB -->
+    <section id="tab-tweaks" class="tab-content active">
+      <div class="section-header">
+        <h2>System Tweaks</h2>
+        <p>Kernel-level optimizations engineered for zero input delay and maximum FPS.</p>
+      </div>
+
+      <div class="cards-grid">
+        <!-- Item 1 -->
+        <div class="product-card" data-base-price="25" data-currency="TND">
+          <span class="badge">LATENCY</span>
+          <div class="card-icon"><i class="fa-solid fa-gauge-high"></i></div>
+          <h3>Input Delay Eradicator</h3>
+          <p>Optimizes USB polling rates, flushes execution queues, and locks kernel timer resolution.</p>
+          <div class="price-display">
+            <span class="old-price"></span>
+            <span class="current-price">25 TND</span>
+          </div>
+          <button class="action-btn btn-pill" onclick="buyItem('Input Delay Eradicator')">Acquire Suite</button>
+        </div>
+
+        <!-- Item 2 -->
+        <div class="product-card highlighted" data-base-price="45" data-currency="TND">
+          <span class="badge hot">HOT</span>
+          <div class="card-icon"><i class="fa-solid fa-fire"></i></div>
+          <h3>Engine & CPU Unparker</h3>
+          <p>Bypasses Windows power throttling, unparks physical cores, and optimizes thread scheduling.</p>
+          <div class="price-display">
+            <span class="old-price"></span>
+            <span class="current-price">45 TND</span>
+          </div>
+          <button class="action-btn primary btn-pill" onclick="buyItem('Engine & CPU Unparker')">Acquire Suite</button>
+        </div>
+
+        <!-- Item 3 -->
+        <div class="product-card" data-base-price="35" data-currency="TND">
+          <span class="badge">NETWORK</span>
+          <div class="card-icon"><i class="fa-solid fa-wifi"></i></div>
+          <h3>Ping Stabilizer</h3>
+          <p>Clears network bufferbloat, configures direct routing protocols, and eliminates lag spikes.</p>
+          <div class="price-display">
+            <span class="old-price"></span>
+            <span class="current-price">35 TND</span>
+          </div>
+          <button class="action-btn btn-pill" onclick="buyItem('Ping Stabilizer')">Acquire Suite</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- MACROS TAB -->
+    <section id="tab-macros" class="tab-content">
+      <div class="section-header">
+        <h2>Macro Vault</h2>
+        <p>Ultra-fast, hardware-emulated macro profiles.</p>
+      </div>
+
+      <div class="cards-grid">
+        <div class="product-card" data-base-price="15" data-currency="DT">
+          <span class="badge">STARTER</span>
+          <h3>Economy Tier</h3>
+          <ul class="feature-list">
+            <li><i class="fa-solid fa-check"></i> Drag Macro Engine</li>
+            <li><i class="fa-solid fa-check"></i> Instant Build Mode</li>
+          </ul>
+          <div class="price-display">
+            <span class="old-price"></span>
+            <span class="current-price">15 DT</span>
+          </div>
+          <button class="action-btn btn-pill" onclick="buyItem('Economy Tier Macro')">Select Plan</button>
+        </div>
+
+        <div class="product-card highlighted" data-base-price="75" data-currency="DT">
+          <span class="badge hot">RECOMMENDED</span>
+          <h3>Middle Class</h3>
+          <ul class="feature-list">
+            <li><i class="fa-solid fa-check"></i> Drag Macro Engine</li>
+            <li><i class="fa-solid fa-check"></i> Auto-Reset Edit</li>
+            <li><i class="fa-solid fa-check"></i> Anti-Cheat Guard</li>
+          </ul>
+          <div class="price-display">
+            <span class="old-price"></span>
+            <span class="current-price">75 DT</span>
+          </div>
+          <button class="action-btn primary btn-pill" onclick="buyItem('Middle Class Macro')">Select Plan</button>
+        </div>
+
+        <div class="product-card" data-base-price="150" data-currency="DT">
+          <span class="badge">PRO</span>
+          <h3>Deluxe Pro</h3>
+          <ul class="feature-list">
+            <li><i class="fa-solid fa-check"></i> Full Macro Suite</li>
+            <li><i class="fa-solid fa-check"></i> Prefire Triggerbot</li>
+            <li><i class="fa-solid fa-check"></i> Zero Delay Bypass</li>
+          </ul>
+          <div class="price-display">
+            <span class="old-price"></span>
+            <span class="current-price">150 DT</span>
+          </div>
+          <button class="action-btn btn-pill" onclick="buyItem('Deluxe Pro Macro')">Select Plan</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ID SYNC TAB -->
+    <section id="tab-account" class="tab-content">
+      <div class="section-header">
+        <h2>Identity Verification</h2>
+        <p>Sync your Discord profile to activate licenses.</p>
+      </div>
+
+      <div class="account-box">
+        <div class="avatar-large" id="userAvatar">
+          <i class="fa-brands fa-discord"></i>
+        </div>
+        <h3 id="userNameDisplay">Guest User</h3>
+        <p id="userStatusDisplay">Click below to authenticate with Discord.</p>
+        <a href="#" id="discordAuthLink" class="action-btn primary btn-pill">
+          <i class="fa-brands fa-discord"></i> Authorize Discord
+        </a>
+      </div>
+    </section>
+
+    <!-- PAYMENTS TAB -->
+    <section id="tab-payments" class="tab-content">
+      <div class="section-header">
+        <h2>Payment Gateways</h2>
+        <p>Accepted local payment options.</p>
+      </div>
+
+      <div class="cards-grid">
+        <div class="product-card text-center">
+          <div class="pay-icon neon-green">IZI</div>
+          <h3>Izi Zitouna</h3>
+          <p>Direct mobile transfer.</p>
+        </div>
+        <div class="product-card text-center">
+          <div class="pay-icon neon-blue">VB</div>
+          <h3>Virement Bancaire</h3>
+          <p>Bank wire transfer.</p>
+        </div>
+        <div class="product-card text-center">
+          <div class="pay-icon neon-purple">OR</div>
+          <h3>Ooredoo Recharge</h3>
+          <p>Recharge card code.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FREE TWEAKS TAB -->
+    <section id="tab-freetweaks" class="tab-content">
+      <div class="section-header">
+        <h2>Free Community Arsenal</h2>
+        <p>Free tweaks for immediate performance boosts.</p>
+      </div>
+
+      <div class="cards-grid">
+        <div class="product-card">
+          <h3>Standby Memory Cleaner</h3>
+          <p>Purges cached RAM automatically to stop micro-stutters.</p>
+          <button class="action-btn btn-pill" onclick="alert('Downloading Memory Cleaner...')">Download</button>
+        </div>
+        <div class="product-card">
+          <h3>Power Plan Optimizer</h3>
+          <p>Unlocks Windows ultimate performance profiles.</p>
+          <button class="action-btn btn-pill" onclick="alert('Downloading Power Plan Optimizer...')">Download</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
